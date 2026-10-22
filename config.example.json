@@ -1,0 +1,11 @@
+{
+  "_note": "Copy to config.json and point each cmd at a CLI on your machine. The prompt is sent on stdin by default; add a \"{prompt}\" token to a cmd array if that CLI only takes the prompt as an argument. A \"{outfile}\" token is replaced with a temp file path and the reply is read from that file instead of stdout (useful for codex `-o`). cmd[0] may contain `~` and a `*` glob; the newest match wins. Verify each CLI's headless flag and stdin behavior before a real run. No API keys are needed here: both CLIs use their own logins.",
+  "primary":  { "name": "claude", "cmd": ["claude", "-p"] },
+  "reviewer": { "name": "codex",  "cmd": ["codex", "exec", "--skip-git-repo-check", "-o", "{outfile}"] },
+
+  "_windows_vscode_example": {
+    "_note": "If the CLIs are not on PATH but the VS Code extensions are installed, these globs find the bundled binaries. For the primary to EDIT files add \"--permission-mode\", \"acceptEdits\" after \"-p\" and run orchestrate.py from the target project directory.",
+    "primary":  { "name": "claude", "cmd": ["~/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude.exe", "-p"] },
+    "reviewer": { "name": "codex",  "cmd": ["~/.vscode/extensions/openai.chatgpt-*/bin/windows-x86_64/codex.exe", "exec", "--skip-git-repo-check", "-o", "{outfile}"] }
+  }
+}

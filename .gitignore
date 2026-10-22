@@ -1,0 +1,19 @@
+# runtime state
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# machine-specific CLI paths (copy config.example.json instead)
+config.json
+config.edit.json
+
+# python
+__pycache__/
+*.pyc
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
