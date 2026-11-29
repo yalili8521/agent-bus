@@ -9,7 +9,7 @@ participant**. Read `README.md` for the full design before changing anything.
 - `adapters.py` — `MockAdapter` (scripted demo) + `CliAdapter` (shells out to a real CLI, parses a ```control {...}``` block).
 - `orchestrate.py` — turn loop, stop logic, human checkpoint.
 - `view.py` — terminal history viewer. `web.py` — browser UI (+ `browse.bat`, `watch.bat`, Desktop "Agent Bus" shortcut, `/latest` live URL).
-- `codex_mcp.py` — **codex-bridge MCP server** (stdlib JSON-RPC, no deps). Registered at user scope, so `ask_codex` / `codex_review` tools are available in EVERY Claude Code session (Codex as an in-session tool, not a terminal program). See `codex-mcp.md`. This is the shape that ended up in daily use (since 2026-06-22); the standalone orchestrator above is the earlier shape.
+- `codex_mcp.py` — **codex-bridge MCP server** (stdlib JSON-RPC, no deps). When registered at user scope, `ask_codex` / `codex_review` tools are available in every Claude Code session (Codex as an in-session tool, not a terminal program). See `codex-mcp.md`. This is the shape that was in daily use from 2026-06-22 until 2026-11-25, when the official OpenAI Codex plugin for Claude Code replaced it; the standalone orchestrator above is the earlier shape.
 
 ## Run
 - Mock demo (no CLIs needed): `py orchestrate.py --auto --goal "..." --stop "..."`
