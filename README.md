@@ -7,7 +7,8 @@ Standard-library Python only, no pip install.
 1. **`codex_mcp.py`, the codex-bridge MCP server.** Puts Codex "on tap" inside any
    Claude Code session as two tools, `ask_codex` and `codex_review`. Claude calls a
    second, independent model for a sanity check or a peer review and gets the answer
-   inline. This is the piece in daily use. See [codex-mcp.md](codex-mcp.md).
+   inline. Retired on 2026-11-25 in favour of the official OpenAI Codex plugin for
+   Claude Code; see Status. See [codex-mcp.md](codex-mcp.md).
 2. **`orchestrate.py` + `bus.py`, a SQLite message bus and turn loop.** Runs a
    primary agent and a reviewer agent against one goal with explicit handoffs, a
    single execution authority, three stop conditions, and a human checkpoint after
@@ -162,8 +163,9 @@ run Claude fixed a planted bug and Codex confirmed it in two turns.
 
 ## Status
 
-- codex-bridge: in daily use since June 2026; v0.3.0 added per-call logging,
-  tree-kill on timeout, and per-call `timeout` and `sandbox` arguments.
+- codex-bridge: retired 2026-11-25, superseded by the official OpenAI Codex plugin
+  for Claude Code. Used daily from June to November 2026; v0.3.0 added per-call
+  logging, tree-kill on timeout, and per-call `timeout` and `sandbox` arguments.
 - Orchestrator: mock loop and browser UI verified end to end; real Claude and Codex
   runs verified, including one edit-enabled run on `sandbox-demo/`. Two hardening
   passes after Codex reviews (stdin prompts, WAL + busy timeout so the UI can read
